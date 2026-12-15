@@ -1,0 +1,17 @@
+{
+  "nome": "vanilla",
+  "passos": 837,
+  "tokens": 27426816,
+  "val_loss": 5.6417673865721705,
+  "val_ppl": 281.96061175982874,
+  "val_bpb": 1.6269296946806375,
+  "params_totais": 11414016,
+  "tokens_por_s_medio": 78620.7293085786,
+  "mem_pico_gb": 12.276140032,
+  "tempo_parede_s": 429.99895882606506,
+  "lr_max": 0.0004,
+  "lr_min": 4e-05,
+  "warmup": 40,
+  "weight_decay": 0.1,
+  "clip": 1.0
+}

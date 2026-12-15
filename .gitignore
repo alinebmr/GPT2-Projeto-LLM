@@ -1,0 +1,26 @@
+# Python / Jupyter / VS Code
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.env
+venv/
+.venv/
+
+# Dados do corpus e tokens pré-computados
+corpus/
+corpus.zip
+*.txt
+*.parquet
+*.npy
+
+# Checkpoints pesados e backups de pesos
+*.pt
+*.pth
+*.tmp
+backup/
+Atividade1_checkpoints/
+resultados_vanilla.zip

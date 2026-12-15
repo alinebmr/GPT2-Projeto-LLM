@@ -1,0 +1,15 @@
+{
+  "checkpoint": "checkpoints/rmsnorm_final.pt",
+  "sha256": "72b88423f924a72561fe9bc15a92319b8a7d9e4fc71d8352dab5ec84f7293524",
+  "texto": "dados/val.txt",
+  "modelo": "rmsnorm",
+  "documentos": 1152,
+  "tokens_no_texto": 1576385,
+  "tokens_avaliados": 1576192,
+  "bytes_avaliados": 7884317,
+  "loss": 8.4509912849886,
+  "ppl": 4679.70936266488,
+  "bpb": 2.4374023994364022,
+  "precisao": "fp32",
+  "dispositivo": "cpu"
+}
