@@ -8,7 +8,7 @@ Mesma conta da validação do treino:
   - BPB = soma das losses (nats) / (ln 2 * bytes dos tokens-alvo avaliados).
 
 Uso: python evaluate.py --modelo vanilla --checkpoint vanilla_final.pt --texto val.txt \
-                        --tokenizer corpus/tokenizer_16k/tokenizer.json
+                        --tokenizer meu_tokenizer_16k.json
 """
 import argparse
 import hashlib
@@ -91,7 +91,7 @@ def main():
     p.add_argument("--modelo", required=True, choices=["vanilla", "rmsnorm"])
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--texto", required=True, help="arquivo de texto a avaliar")
-    p.add_argument("--tokenizer", default="corpus/tokenizer_16k/tokenizer.json")
+    p.add_argument("--tokenizer", default="meu_tokenizer_16k.json")
     p.add_argument("--batch_size", type=int, default=32)
     p.add_argument("--fp32", action="store_true", help="não usa fp16 (padrão: fp16 em GPU, como no treino)")
     p.add_argument("--saida", default=None, help="grava o resultado em JSON")
@@ -99,7 +99,7 @@ def main():
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = TokenizadorUFCG(args.tokenizer)
-    assert tokenizer.n_vocab == GPT_CONFIG["vocab_size"], "vocabulário diferente do modelo"
+    assert tokenizer.n_vocab == GPT_CONFIG["vocab_size"] and tokenizer.eot_id == 0, "tokenizador incompatível"
     L = GPT_CONFIG["context_length"]
 
     # Modelo (mesma criação do notebook) e pesos do checkpoint
@@ -109,7 +109,7 @@ def main():
     if args.modelo == "rmsnorm":
         model = trocar_layernorm_por_rmsnorm(model)
     model = model.to(device)
-    model.load_state_dict(torch.load(args.checkpoint, map_location=device)["model"])
+    model.load_state_dict(torch.load(args.checkpoint, map_location="cpu", weights_only=True)["model"])
     model.eval()
 
     # Texto -> documentos -> ids (com <|endoftext|> no fim de cada documento)
@@ -119,6 +119,8 @@ def main():
     for i in range(0, len(docs), 1000):
         for ids in tokenizer.encode_batch(docs[i:i + 1000]):
             pedacos.append(np.asarray(ids + [tokenizer.eot_id], dtype=np.uint16))
+    if not pedacos:
+        raise SystemExit("Texto vazio")
     ids = np.concatenate(pedacos)
 
     ds = GPTDatasetTokens(ids, L, L)

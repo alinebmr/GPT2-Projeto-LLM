@@ -1,0 +1,22 @@
+{
+  "tokenizer_sha256": "d2c8e708f3d11643d354f2811d1a7a5a782a8fdfe2aa497ed82e6771633320ec",
+  "train_sha256": "6297f3f3673d854a56594376ce33ffef1799f834292c0f99653cfcdc1a053ed9",
+  "val_sha256": "2e279e918acee2790903a1c9a30ba862713a9fe624cd2fe330bd2d78bfb749af",
+  "arquitetura": {
+    "vocab_size": 16000,
+    "context_length": 256,
+    "emb_dim": 256,
+    "n_heads": 4,
+    "n_layers": 4,
+    "drop_rate": 0.1,
+    "qkv_bias": false
+  },
+  "batch": 128,
+  "seed": 123,
+  "passos": 837,
+  "lr_max": 0.0004,
+  "lr_min": 4e-05,
+  "warmup": 40,
+  "weight_decay": 0.1,
+  "clip": 1.0
+}

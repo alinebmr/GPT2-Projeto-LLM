@@ -1,0 +1,15 @@
+{
+  "checkpoint": "/kaggle/working/projetoLLM/checkpoints/vanilla_final.pt",
+  "sha256": "2205b2ecf3b495a7ac321ad5ccc302184851c43913482afee75b78b37fce5bce",
+  "texto": "/kaggle/input/datasets/alinemaracaj/corpus/val.txt",
+  "modelo": "vanilla",
+  "documentos": 1152,
+  "tokens_no_texto": 1576385,
+  "tokens_avaliados": 1576192,
+  "bytes_avaliados": 7884317,
+  "loss": 5.649369309663734,
+  "ppl": 284.1122224732088,
+  "bpb": 1.6293693658323698,
+  "precisao": "fp16",
+  "dispositivo": "cuda"
+}

@@ -1,0 +1,15 @@
+{
+  "checkpoint": "/kaggle/working/projetoLLM/checkpoints/rmsnorm_final.pt",
+  "sha256": "05a9eabda9e2237335a4cf7211a249a6d5f27d16ee2fcf0a4201210c8a83fa2f",
+  "texto": "/kaggle/input/datasets/alinemaracaj/corpus/val.txt",
+  "modelo": "rmsnorm",
+  "documentos": 1152,
+  "tokens_no_texto": 1576385,
+  "tokens_avaliados": 1576192,
+  "bytes_avaliados": 7884317,
+  "loss": 5.656484414602964,
+  "ppl": 286.1409193878321,
+  "bpb": 1.6314214770304876,
+  "precisao": "fp16",
+  "dispositivo": "cuda"
+}

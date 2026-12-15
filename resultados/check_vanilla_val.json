@@ -1,15 +1,15 @@
 {
   "checkpoint": "checkpoints/vanilla_final.pt",
-  "sha256": "60bc95fa73ce88e53cfd0e4e8edaa8b4d4cebb71a7027ba8977daa226718f129",
+  "sha256": "2205b2ecf3b495a7ac321ad5ccc302184851c43913482afee75b78b37fce5bce",
   "texto": "dados/val.txt",
   "modelo": "vanilla",
   "documentos": 1152,
   "tokens_no_texto": 1576385,
   "tokens_avaliados": 1576192,
   "bytes_avaliados": 7884317,
-  "loss": 8.462681112185651,
-  "ppl": 4734.735351983623,
-  "bpb": 2.440773934431321,
+  "loss": 5.649370160953979,
+  "ppl": 284.1124643352753,
+  "bpb": 1.6293696113582279,
   "precisao": "fp32",
   "dispositivo": "cpu"
 }
